@@ -30,7 +30,7 @@ class PengajuanStok extends Model
 
     public function warung(): BelongsTo
     {
-        return $this->belongsTo(Warung::class, 'warung_id');
+        return $this->belongsTo(Warung::class, 'warung_id')->withTrashed();
     }
 
     public function getEstimasiTibaAttribute()

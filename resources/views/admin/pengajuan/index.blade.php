@@ -58,8 +58,8 @@
                             </td>
 
                             <td class="py-3 px-4 font-bold text-slate-900">
-                                {{ $item->warung->nama_warung }}
-                                <span class="text-[10px] text-slate-500 block font-normal">{{ $item->warung->nama_pemilik }}</span>
+                                {{ $item->warung?->nama_warung ?? 'Mitra Diarsipkan' }}
+                                <span class="text-[10px] text-slate-500 block font-normal">{{ $item->warung?->nama_pemilik ?? '-' }}</span>
                             </td>
 
                             <td class="py-3 px-4 text-center font-black text-amber-900 text-sm">

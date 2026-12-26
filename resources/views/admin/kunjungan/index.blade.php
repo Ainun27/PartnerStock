@@ -97,7 +97,7 @@
 
                             <!-- Mitra Warung -->
                             <td class="py-3 px-3.5 font-bold text-slate-900 whitespace-nowrap">
-                                {{ $kj->warung->nama_warung }}
+                                {{ $kj->warung?->nama_warung ?? 'Mitra Diarsipkan' }}
                             </td>
 
                             <!-- Titip Sebelumnya (dari riwayat) -->
