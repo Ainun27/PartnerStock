@@ -135,15 +135,14 @@ Akses aplikasi melalui peramban di: **`http://localhost:8000`**
 - **Email**: `admin@keripikpisang.com`
 - **Password**: `admin123`
 
-### B. Portal Warung Mitra
+### B. Portal Warung Mitra (5 Data Contoh Fiktif)
 - **URL Portal**: `http://localhost:8000/portal`
 - **Daftar PIN Warung Demo**:
-  - **Warung Berkah Bu Siti**: PIN `1234`
-  - **Warung Madura Cak Rozaq**: PIN `4567`
-  - **Warung Pojok Mbak Rina**: PIN `3456`
-  - **Toko Barokah Pak Joko**: PIN `2345`
-  - **Kios Snack Sejahtera Mas Danang**: PIN `5678`
-  - **Warung Barokah Rejeki Bu Yayuk**: PIN `6789`
+  - **Warung Berkah Bu Siti** (`WRG-BERKAH`): PIN `1234`
+  - **Toko Barokah Pak Hendra** (`WRG-BAROKAH`): PIN `2345`
+  - **Warung Pojok Mbak Rina** (`WRG-POJOK`): PIN `3456`
+  - **Warung Nusantara Cak Rozaq** (`WRG-MADURA`): PIN `4567`
+  - **Kios Snack Sejahtera Mas Danang** (`WRG-SEJAHTERA`): PIN `5678`
 
 ---
 
@@ -156,8 +155,8 @@ php artisan test
 ```
 
 **Hasil Pengujian:**
-- **Status**: **24 Passed (122 Assertions), 0 Failed**
-- Meliputi Unit Test & Feature Test komprehensif.
+- **Status**: **30 Passed (170 Assertions), 0 Failed**
+- Meliputi Unit Test, Feature Test, serta 5+ Skenario Pengujian UAS (Login, Tambah, Ubah, Hapus, Pencarian/Filter, dan Data Contoh).
 
 ---
 

@@ -134,11 +134,21 @@ class WarungController extends Controller
             'harga_jual' => 'required|numeric|min:0',
             'partnership_start_date' => 'nullable|date',
             'delivery_interval_days' => 'nullable|integer|min:1|max:60',
-            'partnership_status' => 'required|in:aktif,nonaktif,ditinjau',
+            'partnership_status' => 'nullable|in:aktif,nonaktif,ditinjau',
+            'is_aktif' => 'nullable|boolean',
             'catatan' => 'nullable|string',
         ]);
 
-        $isAktif = ($validated['partnership_status'] === 'aktif');
+        if (!empty($validated['partnership_status'])) {
+            $partnershipStatus = $validated['partnership_status'];
+            $isAktif = ($partnershipStatus === 'aktif');
+        } elseif (array_key_exists('is_aktif', $validated)) {
+            $isAktif = (bool) $validated['is_aktif'];
+            $partnershipStatus = $isAktif ? 'aktif' : 'nonaktif';
+        } else {
+            $partnershipStatus = $warung->partnership_status ?: ($warung->is_aktif ? 'aktif' : 'nonaktif');
+            $isAktif = (bool) $warung->is_aktif;
+        }
 
         $warung->update([
             'name' => $validated['nama_warung'],
@@ -152,11 +162,11 @@ class WarungController extends Controller
             'pin' => $validated['pin'],
             'harga_titip' => $validated['harga_titip'],
             'harga_jual' => $validated['harga_jual'],
-            'partnership_start_date' => $validated['partnership_start_date'],
-            'delivery_interval_days' => $validated['delivery_interval_days'] ?? 14,
-            'partnership_status' => $validated['partnership_status'],
+            'partnership_start_date' => $validated['partnership_start_date'] ?? $warung->partnership_start_date,
+            'delivery_interval_days' => $validated['delivery_interval_days'] ?? $warung->delivery_interval_days ?? 14,
+            'partnership_status' => $partnershipStatus,
             'is_aktif' => $isAktif,
-            'catatan' => $validated['catatan'] ?? null,
+            'catatan' => array_key_exists('catatan', $validated) ? $validated['catatan'] : $warung->catatan,
         ]);
 
         return redirect()->route('admin.warung.show', $warung->id)

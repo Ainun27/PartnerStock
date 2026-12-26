@@ -6,12 +6,12 @@
     <title>@yield('title', 'Dashboard') - B2B PartnerStock</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased print:bg-white print:min-h-0">
 
-    <div class="min-h-screen flex flex-col md:flex-row">
+    <div class="min-h-screen flex flex-col md:flex-row print:block print:min-h-0">
 
         <!-- Mobile Top Bar (< md) -->
-        <header class="md:hidden bg-[#0f172a] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 border-b border-slate-800">
+        <header class="md:hidden print:hidden no-print bg-[#0f172a] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 border-b border-slate-800">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center text-sm font-black shadow-sm">
                     📦
@@ -33,7 +33,7 @@
         </header>
 
         <!-- Sidebar Supplier: Sleek Modern Dark Sidebar with Exactly 6 Menus -->
-        <aside class="w-64 bg-[#0f172a] text-slate-300 flex-shrink-0 hidden md:flex flex-col justify-between p-4 sticky top-0 h-screen z-30 border-r border-slate-800 shadow-xl">
+        <aside class="w-64 bg-[#0f172a] text-slate-300 flex-shrink-0 hidden md:flex print:hidden no-print flex-col justify-between p-4 sticky top-0 h-screen z-30 border-r border-slate-800 shadow-xl">
             <div>
                 <!-- Brand Header -->
                 <div class="pb-4 mb-2 border-b border-slate-800">
@@ -111,10 +111,10 @@
         </aside>
 
         <!-- Right Content Area -->
-        <div class="flex-1 min-w-0 flex flex-col justify-between bg-slate-100">
-            <main class="max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-6 flex-1">
+        <div class="flex-1 min-w-0 flex flex-col justify-between bg-slate-100 print:block print:bg-white">
+            <main class="max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-6 flex-1 print:max-w-none print:p-0">
                 @if(session('success'))
-                    <div class="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center justify-between shadow-xs">
+                    <div class="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center justify-between shadow-xs print:hidden no-print">
                         <div class="flex items-center gap-2">
                             <span>✅</span>
                             <span>{{ session('success') }}</span>
@@ -124,7 +124,7 @@
                 @endif
 
                 @if(session('error'))
-                    <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-bold flex items-center justify-between shadow-xs">
+                    <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-bold flex items-center justify-between shadow-xs print:hidden no-print">
                         <div class="flex items-center gap-2">
                             <span>⚠️</span>
                             <span>{{ session('error') }}</span>
@@ -134,7 +134,7 @@
                 @endif
 
                 @if($errors->any())
-                    <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold">
+                    <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold print:hidden no-print">
                         @foreach($errors->all() as $error)
                             <div>&bull; {{ $error }}</div>
                         @endforeach
@@ -145,7 +145,7 @@
             </main>
 
             <!-- Minimalist Compact Footer -->
-            <footer class="border-t border-slate-200/80 bg-white py-2 px-6 text-center text-[11px] text-slate-400 font-medium">
+            <footer class="border-t border-slate-200/80 bg-white py-2 px-6 text-center text-[11px] text-slate-400 font-medium print:hidden no-print">
                 B2B PartnerStock &bull; Sistem Distribusi &amp; Konsinyasi Produk
             </footer>
         </div>

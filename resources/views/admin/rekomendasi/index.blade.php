@@ -35,7 +35,7 @@
                     {{ $totalPcsDisarankan }} (Sistem) + {{ $totalPOAktif }} (Warung)
                 </span>
             </div>
-            <div class="border-l border-slate-700 pl-3 space-y-1.5">
+            <div class="border-l border-slate-700 pl-3 space-y-1.5 print:hidden no-print">
                 <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs block w-full text-center cursor-pointer font-bold transition">
                     Cetak Muatan
                 </button>
@@ -95,7 +95,7 @@
     </div>
 
     <!-- Toggle Mode Konsinyasi -->
-    <div class="app-card p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+    <div class="app-card p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs print:hidden no-print">
         <span class="font-bold text-slate-700 px-2">Mode Konsinyasi yang Berlaku:</span>
         <div class="flex items-center gap-1.5 font-bold">
             <a href="{{ route('admin.rekomendasi.index', ['mode' => 'A']) }}" 
@@ -132,7 +132,7 @@
                         <th class="py-3 px-4 text-center">Rekomendasi Stok Sistem</th>
                         <th class="py-3 px-4 text-center">Permintaan Tambahan Warung</th>
                         <th class="py-3 px-4 text-center">Total Stok yang Harus Dibawa</th>
-                        <th class="py-3 px-4 text-right">Aksi</th>
+                        <th class="py-3 px-4 text-right print:hidden no-print">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -184,7 +184,7 @@
                             </td>
 
                             <!-- Aksi -->
-                            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap print:hidden no-print">
                                 <a href="{{ route('admin.kunjungan.create', ['warung_id' => $w->id]) }}" 
                                    class="app-btn-primary px-3 py-1.5 text-xs font-bold shadow-xs">
                                     + Distribusi

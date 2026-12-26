@@ -18,16 +18,22 @@
 
     <!-- Search & Summary Bar -->
     <div class="app-card p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <form method="GET" action="{{ route('admin.warung.index') }}" class="flex items-center gap-2 w-full sm:w-80">
+        <form method="GET" action="{{ route('admin.warung.index') }}" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <input type="text" 
                    name="search" 
                    value="{{ $search }}" 
-                   placeholder="Cari warung atau pemilik..."
-                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 outline-none focus:border-amber-500 bg-white font-bold">
+                   placeholder="Cari warung, pemilik, atau alamat..."
+                   class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 outline-none focus:border-amber-500 bg-white font-bold">
+            <select name="status"
+                    class="px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 outline-none focus:border-amber-500 bg-white font-bold">
+                <option value="all" {{ (!$status || $status === 'all') ? 'selected' : '' }}>Semua Status</option>
+                <option value="aktif" {{ $status === 'aktif' ? 'selected' : '' }}>Aktif</option>
+                <option value="nonaktif" {{ $status === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+            </select>
             <button type="submit" class="app-btn-secondary px-3.5 py-2 text-xs font-bold whitespace-nowrap cursor-pointer">
                 Cari
             </button>
-            @if($search)
+            @if($search || ($status && $status !== 'all'))
                 <a href="{{ route('admin.warung.index') }}" class="text-xs text-rose-600 font-bold hover:underline">Reset</a>
             @endif
         </form>
@@ -45,7 +51,9 @@
                 <!-- Baris Atas: Nama Warung, Status & Tombol Edit / Hapus -->
                 <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
                     <h2 class="font-heading font-black text-slate-900 text-sm sm:text-base leading-snug">
-                        {{ $warung->nama_warung }}
+                        <a href="{{ route('admin.warung.show', $warung->id) }}" class="hover:text-amber-600 transition">
+                            {{ $warung->nama_warung }}
+                        </a>
                     </h2>
                     <div class="flex items-center gap-1.5 flex-shrink-0">
                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black {{ $warung->is_aktif ? 'bg-emerald-100 text-emerald-950 border border-emerald-400' : 'bg-slate-200 text-slate-800 border border-slate-300' }}">
