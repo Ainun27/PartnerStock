@@ -18,14 +18,23 @@ class ReportController extends Controller
         $warungs = Warung::orderBy('nama_warung')->get();
 
         $selectedWarungId = $request->query('warung_id');
-        $startDate = $request->query('start_date', Carbon::now()->subMonths(2)->format('Y-m-d'));
-        $endDate = $request->query('end_date', Carbon::now()->format('Y-m-d'));
+        $startDate = $request->filled('start_date')
+            ? $request->query('start_date')
+            : Carbon::now()->subMonths(2)->format('Y-m-d');
+        $endDate = $request->filled('end_date')
+            ? $request->query('end_date')
+            : Carbon::now()->format('Y-m-d');
+
+        if ($startDate > $endDate) {
+            [$startDate, $endDate] = [$endDate, $startDate];
+        }
         $reportType = $request->query('type', 'rekap'); // rekap, distribusi, penjualan, penarikan, crm
 
         // Query Penjualan Aktual (stok_penjualans dengan tanggal cek fisik)
         $salesQuery = StokPenjualan::with(['warung', 'product'])
             ->whereNotNull('tanggal_cek')
-            ->whereBetween('tanggal_cek', [$startDate, $endDate]);
+            ->whereDate('tanggal_cek', '>=', $startDate)
+            ->whereDate('tanggal_cek', '<=', $endDate);
 
         if ($selectedWarungId) {
             $salesQuery->where('warung_id', $selectedWarungId);
@@ -35,7 +44,8 @@ class ReportController extends Controller
         // Query Distribusi & Penarikan Stok (stok_penjualans dengan tanggal titip)
         $restockQuery = StokPenjualan::with(['warung', 'product'])
             ->whereNotNull('tanggal_titip')
-            ->whereBetween('tanggal_titip', [$startDate, $endDate]);
+            ->whereDate('tanggal_titip', '>=', $startDate)
+            ->whereDate('tanggal_titip', '<=', $endDate);
 
         if ($selectedWarungId) {
             $restockQuery->where('warung_id', $selectedWarungId);
